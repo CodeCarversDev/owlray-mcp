@@ -7,8 +7,12 @@ you.
 
 ## The steps
 
-1. **Start.** Your agent calls `owlray_start_investigation` with the subject.
-   It charges one credit; see [credits and refunds](../pricing.md).
+1. **Start.** Your agent calls `owlray_start_investigation` with the subject:
+   a first and last name plus a company or a country. A city, a phone or a
+   public profile URL is optional and helps OwlRay tell the person apart from
+   others with the same name. A start without a company or a country is
+   refused and charges nothing. A start charges one credit; see
+   [credits and refunds](../pricing.md).
 2. **Confirm the subject.** OwlRay shows you the people who could match. You
    confirm who the investigation is about in your browser, signed in to
    OwlRay. No tool can confirm it for you, and OwlRay runs no public-record
@@ -33,12 +37,26 @@ you.
 | `claim_task`            | A task is ready                                                           | Your agent claims it with `owlray_next_task`                                    |
 | `processing`            | OwlRay is working, or every ready task is already leased                  | Your agent waits `retryAfterMs` and asks again                                  |
 | `confirm_identity`      | The subject needs confirming                                              | You, in your browser                                                            |
+| `no_identity_match`     | OwlRay found no one matching the subject                                  | You decide; your agent relays `identityGuidance.message`                        |
 | `review_setup_required` | The last reviewer setup could not be used; `reviewSetup.reasons` says why | You and your agent; see [reviewers](reviewers.md#when-the-setup-cannot-be-used) |
 | `role_unavailable`      | The investigation needs work no connected agent can supply                | No one through MCP; follow it on OwlRay                                         |
 | `none`                  | The investigation has ended                                               | Read the brief, or relay `failure.reason` if it `Failed`                        |
 
 When the subject needs confirming, `owlray_next_task` returns the address of
 the page where you confirm it.
+
+## When no one matches
+
+If OwlRay finds no one matching the subject, the investigation reports
+`no_identity_match` and searches nothing more. `identityGuidance.missingAnchors`
+lists the details the start left out, and `identityGuidance.message` says what
+to do next. Your agent relays that message to you:
+
+- **An investigation your agent started** can be cancelled for a refund
+  through MCP, with your agreement. A new investigation with more details
+  charges a new credit.
+- **An investigation started on the OwlRay website** is cancelled there, on
+  its own page, not through MCP. Start the new search there too.
 
 ## If it seems stuck
 

@@ -49,7 +49,7 @@
               },
               "company": {
                 "type": "string",
-                "description": "A company the person works or worked at. An anchor that tells this person apart from others with the same name."
+                "description": "A company the person works or worked at. A company or a country is required to tell this person apart from others with the same name."
               },
               "role": {
                 "type": "string",
@@ -57,15 +57,15 @@
               },
               "phone": {
                 "type": "string",
-                "description": "A phone number linked to the person. An anchor."
+                "description": "A phone number linked to the person. Optional."
               },
               "country": {
                 "type": "string",
-                "description": "The country the person lives or works in. An anchor."
+                "description": "The country the person lives or works in. A company or a country is required."
               },
               "city": {
                 "type": "string",
-                "description": "The city the person lives or works in. An anchor."
+                "description": "The city the person lives or works in. Optional."
               },
               "profileUrl": {
                 "anyOf": [
@@ -86,7 +86,7 @@
                     "const": ""
                   }
                 ],
-                "description": "A public profile page of the person. An anchor; an empty string means none."
+                "description": "A public profile page of the person. Optional; an empty string means none."
               }
             },
             "required": [
@@ -94,7 +94,7 @@
               "lastName"
             ],
             "additionalProperties": false,
-            "description": "Who to research: first and last name plus at least one anchor, which is a company, country, city, phone or profileUrl."
+            "description": "Who to research: first and last name plus a company or a country. City, phone and profileUrl are optional and help find the right person."
           }
         },
         "required": [
@@ -152,7 +152,7 @@
     {
       "name": "owlray_get_investigation",
       "title": "Get investigation",
-      "description": "Report one run: its status, what it needs next (\"nextAction\": claim_task, processing, confirm_identity for the owner, review_setup_required with reviewSetup.reasons, role_unavailable, or none once ended), how long to wait before asking again, what became of its credit, and the public failure reason when Failed. Relay failure.reason verbatim.",
+      "description": "Report one run: its status, what it needs next (\"nextAction\": claim_task, processing, confirm_identity for the owner, no_identity_match when identity found no one (relay identityGuidance.message: it says what to add and where to cancel), review_setup_required with reviewSetup.reasons, role_unavailable, or none once ended), how long to wait before asking again, what became of its credit, and the public failure reason when Failed. Relay failure.reason verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
