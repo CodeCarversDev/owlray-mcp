@@ -16,6 +16,7 @@ A connection can call a tool only with the scopes listed for it. The hints descr
 | [`owlray_get_task_input`](#owlray_get_task_input)             | Get task input       | `investigations:execute`                 | yes       | no          | yes        | no         |
 | [`owlray_submit_answer`](#owlray_submit_answer)               | Submit answer        | `investigations:execute`                 | no        | no          | yes        | no         |
 | [`owlray_cancel_investigation`](#owlray_cancel_investigation) | Cancel investigation | `investigations:execute`                 | no        | yes         | yes        | no         |
+| [`owlray_retry_investigation`](#owlray_retry_investigation)   | Retry investigation  | `investigations:execute`                 | no        | no          | no         | yes        |
 | [`owlray_get_brief`](#owlray_get_brief)                       | Get brief            | `briefs:read`                            | yes       | no          | yes        | no         |
 | [`owlray_export_brief`](#owlray_export_brief)                 | Export brief         | `briefs:read`                            | yes       | no          | yes        | no         |
 
@@ -68,7 +69,7 @@ No inputs.
 
 ## owlray_get_investigation
 
-**Get investigation.** Report one run: its status, what it needs next ("nextAction": claim_task, processing, confirm_identity for the owner, no_identity_match when identity found no one (relay identityGuidance.message: it says what to add and where to cancel), review_setup_required with reviewSetup.reasons, role_unavailable, or none once ended), how long to wait before asking again, what became of its credit, and the public failure reason when Failed. Relay failure.reason verbatim.
+**Get investigation.** Report one run: its status, what it needs next ("nextAction": claim_task, processing, confirm_identity for the owner, no_identity_match when identity found no one (relay identityGuidance.message: it says what to add and where to cancel), review_setup_required with reviewSetup.reasons, role_unavailable, or none once ended), how long to wait before asking again, what became of its credit, the public failure reason when Failed, and "retry" (whether the owner can retry it now, whether it was retried, and how many retries remain). Relay failure.reason verbatim.
 
 - **Scopes:** `investigations:execute`
 - **Hints:** Read-only: yes; Destructive: no; Idempotent: yes; Open world: no
@@ -108,7 +109,7 @@ No inputs.
 
 ## owlray_submit_answer
 
-**Submit answer.** Submit an answer, or a blocked report, for a leased task. "received" means stored, not accepted: OwlRay validates afterwards and allows one correction. Retry with the same "idempotencyKey" if the response is lost. "stale" means OwlRay no longer needs this answer (the task closed, the run ended or another claim took the lease): drop it and claim again.
+**Submit answer.** Submit an answer, or a blocked report, for a leased task. "received" means stored, not accepted: OwlRay validates afterwards and allows one correction. Submission fields such as "attribution" and "citations" go next to "answer", not at its top level; one placed there that outputSchema does not define is refused as invalid input and nothing is stored. Fields outputSchema defines, such as per-candidate citations, stay inside. Retry with the same "idempotencyKey" if the response is lost. "stale" means OwlRay no longer needs this answer (the task closed, the run ended or another claim took the lease): drop it and claim again.
 
 - **Scopes:** `investigations:execute`
 - **Hints:** Read-only: no; Destructive: no; Idempotent: yes; Open world: no
@@ -178,6 +179,19 @@ The input takes one of these shapes.
 
 - **Scopes:** `investigations:execute`
 - **Hints:** Read-only: no; Destructive: yes; Idempotent: yes; Open world: no
+
+### Inputs
+
+| Input             | Type          | Required | Description                                                                                        |
+| ----------------- | ------------- | -------- | -------------------------------------------------------------------------------------------------- |
+| `investigationId` | string (uuid) | yes      | The run, as owlray_start_investigation or owlray_list_investigations reported its investigationId. |
+
+## owlray_retry_investigation
+
+**Retry investigation.** Retry a failed client-agent run this account owns, from where it stopped, when owlray_get_investigation reports retry.available; a run can be retried up to 3 times. It charges nothing: finished work is kept, and the task that failed is asked again with one correction. A review task asks again only for the claims whose votes failed, with the feedback that names them. Ask the owner first. The run is queued again; continue with owlray_next_task. A managed run is retried from the web app.
+
+- **Scopes:** `investigations:execute`
+- **Hints:** Read-only: no; Destructive: no; Idempotent: no; Open world: yes
 
 ### Inputs
 
