@@ -1,7 +1,7 @@
 # Run failures and task packets
 
 This contract describes how a run fails and how a client works its tasks, as of
-initialization instructions version 8. Each client page states what has been
+initialization instructions version 10. Each client page states what has been
 tested; a server update does not by itself certify a client.
 
 ## When a run fails
@@ -12,20 +12,39 @@ The terminal result from `owlray_next_task` includes the same failure.
 Relay `failure.reason` verbatim to the user and stop working on this run.
 Do not guess a technical cause or blame the connected agent for an OwlRay error.
 Starting another investigation requires the user's decision and charges a new
-credit. A retryable diagnostic flag does not authorize a new run or resume a
-terminal run. Refund disposition is reported separately in `charge.refund`.
+credit. The diagnostic `failure.retryable` flag does not authorize a new run or
+resume a terminal run. Refund disposition is reported separately in
+`charge.refund`.
+
+### Retry a failed run
+
+`owlray_get_investigation` also reports `retry`: `available` says whether the
+owner can retry this failed run, `retried` whether it was already retried, and
+`remaining` how many of its three retries are left. It is `null` on a run that
+has not failed and was never retried.
+
+When `retry.available` is true, ask the user first, then call
+`owlray_retry_investigation`. A retry is free, and a run can be retried up to
+three times. It resumes from where the run stopped: finished work is kept, and
+the work that failed is asked again as new tasks, each with one correction. A
+`review` task asks again only for the claims whose votes failed, with feedback
+naming them; the votes already kept stay. The run is
+queued again; continue with `owlray_get_investigation` and `owlray_next_task`.
+A run started on the web and managed by OwlRay is retried from the web app; the
+tool refuses it with `not_retryable`, as it refuses any run that cannot be
+retried, with a sentence saying why. A run that fails after its third retry
+offers no further retry.
 
 Successful and cancelled runs return `failure: null`. Internal failures use:
 
 > OwlRay encountered an error and could not complete this investigation.
 
-An investigation that cannot resume adds:
-
-> This investigation cannot be resumed. Start a new investigation to try again.
-
 Answer-validation exhaustion uses:
 
-> We could not complete this investigation with the responses received. Start a new investigation to try again.
+> We could not complete this investigation with the responses received.
+
+A reason says what happened, not what to do next: `retry` decides whether the
+user can retry the run or must start a new one.
 
 Private messages, model responses, pipeline stages and stack traces are never
 part of the public failure object. Budget and identity guidance retain their
@@ -44,6 +63,13 @@ specific friendly explanation.
 5. Submit with `owlray_submit_answer`. `received` means persisted, not validated.
    OwlRay validates the answer; follow correction feedback if requested.
    Repeat a lost submission with the same idempotency key.
+   Submission fields such as `attribution` and `citations` go next to `answer`,
+   not at its top level. Fields the packet's `outputSchema` defines, such as an
+   identity candidate's own `citations`, stay inside. An answer that carries a
+   submission field at its top level that `outputSchema` does not define there
+   is refused as invalid input before it is stored; it costs no correction, and you can submit again with the field
+   moved, under the same or a new idempotency key. Feedback for any other field
+   the schema does not define names its path and the fields allowed there.
 
 ### When there is no task to claim
 
@@ -148,14 +174,16 @@ still list reviewers in `context.roster` and per-stage models in
 Since version 7, `processing` carries a `reason` (`worker_processing` or
 `lease_cap`), and a ready task can be claimed while OwlRay validates earlier
 answers. Since version 8, a `review` task may cover a batch of claims answered
-in one submission.
+in one submission. Since version 10, a failed run reports `retry`, and
+`owlray_retry_investigation` retries it, up to three times; failure reasons no longer say a
+run cannot be resumed or tell the user to start a new one.
 
 Use current server initialization instructions and fetch packets under a current
 lease; do not reuse an older descriptor's private digest or parse old version
 labels. Known historical packets are adapted without changing stored work.
 The server never leases a task whose stored packet it cannot deliver:
 `owlray_next_task` answers `processing`, and the run then ends as `Failed` with
-code `task_input_unsupported` and the cannot-resume reason. A task leased before
+code `task_input_unsupported` and the internal-failure reason. A task leased before
 that check can still return the `task_input_unsupported` tool error with a safe
 message. Preserve progress and stop that task; submitting an improvised answer
 must not spend a correction. Follow server guidance before starting paid work.
