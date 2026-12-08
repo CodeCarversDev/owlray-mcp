@@ -5,10 +5,9 @@ evidence. Through MCP, your own agent runs those reviewers as sub-agents. This
 page explains what OwlRay asks for, what you need to allow, and what to do when
 OwlRay cannot use the setup.
 
-> **Status:** Codex CLI 0.174.0 completed an investigation with its reviews
-> in sub-agents on December 8, 2026. Reviews in fresh sub-agents are not yet
-> certified in Claude Code. OwlRay records what a client reports about its
-> sub-agents as unverified.
+> **Status:** Claude Code 2.1.339 and Codex CLI 0.174.0 each completed an
+> investigation with its reviews in sub-agents on December 8, 2026. OwlRay
+> records what a client reports about its sub-agents as unverified.
 
 Only a client whose review profile OwlRay accepts can finish an investigation.
 Today OwlRay accepts profiles for Claude Code and Codex; each client's page
