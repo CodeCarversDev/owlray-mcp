@@ -1,8 +1,11 @@
 # Codex CLI
 
-> **Status: untested.** Codex CLI connects to OwlRay, but no Codex version has
-> been certified yet with a completed investigation and both downloads
-> verified. Treat this page as connectivity notes, not a supported setup.
+> **Status: tested.**
+>
+> - **Investigation and downloads:** Codex CLI 0.174.0 completed an
+>   investigation on December 8, 2026, from start to a verified brief, and
+>   saved both files, each matching the export's size and SHA-256.
+> - **MCP protocol revision:** not yet recorded.
 
 Read the [FCRA notice](https://www.owlray.ai/fcra) before you connect. OwlRay
 must not be used for employment, credit, insurance, housing or any other
@@ -19,8 +22,7 @@ codex mcp add owlray --url <endpoint>
 
 Use the endpoint exactly as settings shows it. The command carries no secret.
 Codex saves the server in `~/.codex/config.toml`. The syntax was checked
-against Codex CLI `0.162.1`; that version is not certified for a complete
-OwlRay investigation.
+against Codex CLI `0.174.0`.
 
 ## Sign in
 
