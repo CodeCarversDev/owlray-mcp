@@ -27,7 +27,7 @@ sourced brief.
 - [Saving the brief](docs/guides/saving-briefs.md) — downloading the PDF and
   Markdown safely and verifying them.
 - [Credits and refunds](docs/pricing.md) — what an investigation costs, when
-  the credit comes back and why there is no deadline.
+  the charge comes back and why there is no deadline.
 
 ## Server contract
 

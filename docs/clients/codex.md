@@ -18,8 +18,9 @@ codex mcp add owlray --url <endpoint>
 ```
 
 Use the endpoint exactly as settings shows it. The command carries no secret.
-Codex saves the server in `~/.codex/config.toml`. The syntax was checked against Codex CLI `0.162.1`; that version is
-not certified for a complete OwlRay investigation.
+Codex saves the server in `~/.codex/config.toml`. The syntax was checked
+against Codex CLI `0.162.1`; that version is not certified for a complete
+OwlRay investigation.
 
 ## Sign in
 
@@ -53,14 +54,15 @@ in the [tool reference](../reference/tools.md).
 ## Approve the work
 
 Review any tool approval requests Codex presents. In particular,
-`owlray_start_investigation` charges a credit at acceptance, and
+`owlray_start_investigation` charges credits at acceptance, and
 `owlray_cancel_investigation` ends a run. Agree with your agent on the subject
 and whether to start or cancel before it invokes those tools.
 
 An investigation requires repeated task calls. If a permission request blocks
 the next call, resolve it and ask the agent to continue the existing run.
 OwlRay runs have no deadline; do not start a replacement just because the
-agent stopped for approval. See [run failures and task packets](../contracts/run-failures-and-tasks.md).
+agent stopped for approval. See
+[run failures and task packets](../contracts/run-failures-and-tasks.md).
 
 ## What still needs you
 

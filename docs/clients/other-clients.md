@@ -1,8 +1,8 @@
 # Other MCP clients
 
-> **Status: not supported.** Only Claude Code and Codex can finish an OwlRay
-> investigation today; their pages say what has been tested. Another client
-> may connect, but connecting does not mean it can complete an investigation.
+> **Status: not supported.** Only Claude Code and Codex have a review profile
+> OwlRay accepts; their pages say what has been tested. Another client may
+> connect, but connecting does not mean it can complete an investigation.
 
 Read the [FCRA notice](https://www.owlray.ai/fcra) before you connect. OwlRay
 must not be used for employment, credit, insurance, housing or any other
@@ -39,7 +39,7 @@ Connecting is not enough. To complete an investigation, a client must also:
 The setup task lists the accepted profiles in `context.profiles`. A client
 without an accepted profile stops at the reviewer setup, with
 `unsupported_profile_version` among the reasons, before any public-record
-search. Cancelling it then returns the credit, because no search has received
+search. Cancelling it then returns the charge, because no search has received
 an answer; see [credits and refunds](../pricing.md).
 
 ## Tell us
