@@ -1,7 +1,8 @@
 # Contributing
 
 Thanks for helping improve the OwlRay MCP documentation. This repository holds
-the docs, TypeScript connection examples and, later, companion client files.
+the docs and companion client files, such as the optional reviewer definition,
+and will hold TypeScript connection examples.
 The server is not here — its source is private — so some requests take a
 different path.
 

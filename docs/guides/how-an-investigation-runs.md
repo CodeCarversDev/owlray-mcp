@@ -10,8 +10,10 @@ you.
 1. **Start.** Your agent calls `owlray_start_investigation` with the subject:
    a first and last name plus a company or a country. A city, a phone or a
    public profile URL is optional and helps OwlRay tell the person apart from
-   others with the same name. A start without a company or a country is
-   refused and charges nothing. A start charges one credit; see
+   others with the same name. Your agent passes the subject exactly as you
+   gave it and adds no detail you did not state. A start without a company or
+   a country is refused and charges nothing. A start charges two credits, or
+   your last credit when only one is left; see
    [credits and refunds](../pricing.md).
 2. **Confirm the subject.** OwlRay shows you the people who could match. You
    confirm who the investigation is about in your browser, signed in to
@@ -54,7 +56,7 @@ to do next. Your agent relays that message to you:
 
 - **An investigation your agent started** can be cancelled for a refund
   through MCP, with your agreement. A new investigation with more details
-  charges a new credit.
+  charges again.
 - **An investigation started on the OwlRay website** is cancelled there, on
   its own page, not through MCP. Start the new search there too.
 
@@ -69,9 +71,11 @@ to do next. Your agent relays that message to you:
 - **Sign-in expired or the connection was revoked.** Sign in again from your
   client; the client pages say how. If you revoked the connection in
   **Settings → Connections**, review it there before signing in again.
-- **It ended as `Failed`.** `failure.reason` says what happened. Starting
-  again is a new investigation and charges a new credit; whether the failed
-  one is refunded is in `charge.refund`.
+- **It ended as `Failed`.** `failure.reason` says what happened. If
+  `retry.available` is true, your agent can retry it for free, after asking
+  you, up to three times; it resumes from where it stopped. If it still cannot
+  finish, a new investigation charges again; whether the failed one is
+  refunded is in `charge.refund`.
 
 Never start a second investigation to unblock the first: it charges again and
 the first keeps waiting.

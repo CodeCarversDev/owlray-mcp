@@ -9,8 +9,9 @@ OwlRay cannot use the setup.
 > reviews in fresh sub-agents as this page describes. Treat it as setup notes,
 > not a supported configuration.
 
-Only clients whose review profile OwlRay accepts can finish an investigation:
-today, Claude Code and Codex. The setup task lists the accepted profiles in
+Only a client whose review profile OwlRay accepts can finish an investigation.
+Today OwlRay accepts profiles for Claude Code and Codex; each client's page
+says what has been tested. The setup task lists the accepted profiles in
 `context.profiles`.
 
 ## What OwlRay asks for
@@ -24,8 +25,9 @@ today, Claude Code and Codex. The setup task lists the accepted profiles in
 - **At least two different models** across the slots. In Claude Code, use
   Haiku and Sonnet, both of them across the slots, and never Opus, so an
   investigation does not exhaust your usage limit.
-- **Concurrency is optional.** Slots may run at the same time, each in its own
-  sub-agent, or one after another.
+- **Run them in parallel when you can.** Slots may run at the same time, each
+  in its own sub-agent, or one after another when your client cannot run
+  sub-agents in parallel.
 - **Direct delivery is preferred.** Your agent gives each reviewer the task id
   and lease token, so the reviewer fetches its own packet with
   `owlray_get_task_input` and submits its own answer with

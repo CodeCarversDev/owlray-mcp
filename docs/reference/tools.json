@@ -23,7 +23,7 @@
     {
       "name": "owlray_start_investigation",
       "title": "Start investigation",
-      "description": "Start a client-agent investigation about a subject. Charges 1 credit at acceptance and returns at once — the run has no deadline and its first step is the owner confirming the subject in a browser. Idempotent on \"startKey\": the same key with the same subject replays the original run, a different subject is a conflict.",
+      "description": "Start a client-agent investigation about a subject. Charges 2 credits at acceptance, or the last credit when only one is left, and returns at once — the run has no deadline and its first step is the owner confirming the subject in a browser. Pass the subject exactly as the user gave it: never add, complete or correct a field, such as a country guessed from a company or a suffix added to its name. Idempotent on \"startKey\": the same key with the same subject replays the original run, a different subject is a conflict.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -94,7 +94,7 @@
               "lastName"
             ],
             "additionalProperties": false,
-            "description": "Who to research: first and last name plus a company or a country. City, phone and profileUrl are optional and help find the right person."
+            "description": "Who to research, exactly as the user gave it: first and last name plus a company or a country. City, phone and profileUrl are optional and help find the right person. Leave out any field the user did not state."
           }
         },
         "required": [
@@ -181,7 +181,7 @@
     {
       "name": "owlray_next_task",
       "title": "Claim next task",
-      "description": "Claim the next task of a run, with a lease that lasts 15 minutes. Answers \"processing\" with reason worker_processing when nothing is claimable, or lease_cap when OwlRay already hands out as many leases as it allows. To work in parallel: while the descriptor's concurrency.parallelizable and moreAvailable are true, claim once more for each fresh sub-agent you start now, up to concurrency.maxActiveLeases; never hold a lease no sub-agent is working. Give each sub-agent the taskId and lease token so it fetches its own packet with owlray_get_task_input and submits its own answer; relaying the packet exactly also works. A review task may list several claims: one fresh sub-agent answers them all in one submission, one vote per claimId. As each one submits, claim again for that lane. On lease_cap, wait for one of your own sub-agents to finish; on worker_processing with none of yours running, wait retryAfterMs. A rejected answer comes back as a claimable task with feedback; give it a fresh sub-agent. One task at a time is always valid. Terminal outcomes include failure (null unless Failed); relay its reason verbatim and stop. It never triggers work.",
+      "description": "Claim the next task of a run, with a lease that lasts 15 minutes. Answers \"processing\" when nothing is claimable; pass \"kind\" to lease only that kind. Work in parallel by default; OwlRay sets no lease limit: while the descriptor's concurrency.moreAvailable is true, claim once more for each fresh sub-agent you start now; keep claiming when tasks of another kind appear, and never hold a lease no sub-agent is working. Give each sub-agent the taskId and lease token so it fetches its own packet with owlray_get_task_input and submits its own answer; relaying the packet exactly also works. Keep that brief to a few lines (the taskId, the lease token, the kind and what to do after submitting): the packet carries the instructions, and every line you write delays the sub-agent's start. A sub-agent given an analysis task, once it submits, claims the next one itself with kind \"analysis\" and keeps going until it gets anything other than a task, then reports back to you, so no task waits for you to hand it out. Every other kind gets a fresh sub-agent per task that never claims more. A review task may list several claims: one fresh sub-agent answers them all in one submission, one vote per claimId. On processing with none of your sub-agents running, wait retryAfterMs and never longer: a task published meanwhile waits for you. A rejected answer comes back as a claimable task with feedback. Work one task at a time only when your client cannot run sub-agents. Terminal outcomes include failure (null unless Failed); relay its reason verbatim and stop. It never triggers work.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -189,6 +189,16 @@
             "type": "string",
             "format": "uuid",
             "description": "The run, as owlray_start_investigation or owlray_list_investigations reported its investigationId."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "identity",
+              "review_setup",
+              "review",
+              "analysis"
+            ],
+            "description": "Lease only a task of this kind; omit it to lease the oldest claimable task of any kind."
           }
         },
         "required": [
