@@ -1,0 +1,54 @@
+name: Bug report
+description: A wrong result, an error or a sign-in problem with the OwlRay MCP server.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Leave out access tokens, names of real people, brief content and download links. Redact before you post.
+  - type: input
+    id: client
+    attributes:
+      label: MCP client and version
+      placeholder: Claude Code 2.1.300
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Tool you called
+      placeholder: owlray_next_task
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: The error or unexpected result
+      description: Paste the error text, redacted.
+    validations:
+      required: true
+  - type: input
+    id: time
+    attributes:
+      label: Approximate time in UTC
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected to happen
+    validations:
+      required: true
+  - type: checkboxes
+    id: redacted
+    attributes:
+      label: Redaction
+      options:
+        - label: This issue contains no tokens, names of real people, brief content or download links.
+          required: true
