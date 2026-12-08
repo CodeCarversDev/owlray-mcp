@@ -5,16 +5,16 @@ server lets your agent do the reasoning for an investigation, while OwlRay does
 the public-record search, keeps the verification bookkeeping and publishes a
 sourced brief.
 
-> **Status: in progress.** Claude Code is tested; each client page states
-> exactly what was tested and with which version. Other setup guides are
-> published as each client completes certification.
+> **Status:** Claude Code and Codex CLI are tested; each client page states
+> exactly what was tested and with which version. Other clients are untested
+> until we certify them.
 
 ## Clients
 
 - [Claude Code](docs/clients/claude-code.md) — tested: adding the server,
   signing in and approving its tools.
-- [Codex CLI](docs/clients/codex.md) — untested connectivity notes:
-  adding the server, signing in and checking authenticated access.
+- [Codex CLI](docs/clients/codex.md) — tested: adding the server, signing in,
+  a completed investigation and both downloads.
 - [Other MCP clients](docs/clients/other-clients.md) — what a client needs to
   connect, and why connecting is not enough to finish an investigation.
 
