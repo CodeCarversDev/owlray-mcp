@@ -74,8 +74,8 @@ to do next. Your agent relays that message to you:
 - **It ended as `Failed`.** `failure.reason` says what happened. If
   `retry.available` is true, your agent can retry it for free, after asking
   you, up to three times; it resumes from where it stopped. If it still cannot
-  finish, a new investigation charges again; whether the failed one is
-  refunded is in `charge.refund`.
+  finish, write to [support@owlray.ai](mailto:support@owlray.ai). Starting
+  again instead is a new investigation and charges again.
 
 Never start a second investigation to unblock the first: it charges again and
 the first keeps waiting.

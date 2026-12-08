@@ -33,26 +33,14 @@ remainder short of a price as one more investigation.
 
 ## Refunds
 
-The charge comes back once, in full, if the investigation is cancelled, or
-ends as `Failed`, before any of its public-record searches has received an
-answer. A refund returns exactly what the start took, so an investigation
-started on your last credit returns that credit. Once a search has received an
-answer, with or without results, the charge is kept.
+The charge comes back in full only if the investigation is cancelled while you
+choose the subject, before you confirm who it is about. You can cancel there in
+your browser, or ask your agent to. A refund returns exactly what the start
+took, so an investigation started on your last credit returns that credit.
 
-In practice:
-
-- **While you choose the subject**, cancelling always returns the charge. You
-  can cancel there in your browser, or ask your agent to.
-- **Once you confirm the subject**, there is no going back in the browser.
-  OwlRay starts searching as soon as it accepts your agent's
-  [reviewer setup](guides/reviewers.md), and from the first answer the charge
-  is kept. Your agent can still cancel with `owlray_cancel_investigation`,
-  which stops the work; the charge comes back only if no search has answered
-  yet, for example when the reviewer setup was never accepted.
-- **If OwlRay stops an investigation because of its own spending limit**, the
-  charge comes back.
-
-Confirm the subject only when you are sure you want the investigation.
+Once you confirm the subject, the charge is kept, whether the investigation
+completes, is cancelled or fails. Confirm the subject only when you are sure
+you want the investigation.
 
 `owlray_get_investigation` reports what became of the charge in
 `charge.refund`:
@@ -65,6 +53,17 @@ Confirm the subject only when you are sure you want the investigation.
 
 Investigations from before the current refund rule may still report
 `refund_pending_reconciliation`.
+
+## If an investigation fails
+
+A failed investigation does not need a new one. When `retry.available` is
+true, your agent can retry it with `owlray_retry_investigation`, after asking
+you. A retry is free and resumes from where the run stopped; an investigation
+can be retried up to three times. See
+[run failures and task packets](contracts/run-failures-and-tasks.md#retry-a-failed-run).
+
+If it still cannot finish, write to
+[support@owlray.ai](mailto:support@owlray.ai) with the investigation's id.
 
 ## No deadline
 

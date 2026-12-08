@@ -39,8 +39,9 @@ Connecting is not enough. To complete an investigation, a client must also:
 The setup task lists the accepted profiles in `context.profiles`. A client
 without an accepted profile stops at the reviewer setup, with
 `unsupported_profile_version` among the reasons, before any public-record
-search. Cancelling it then returns the charge, because no search has received
-an answer; see [credits and refunds](../pricing.md).
+search. The reviewer setup comes after you confirm the subject, so by then the
+charge is kept even if you cancel; see [credits and refunds](../pricing.md).
+Use a client listed in this documentation for an investigation you pay for.
 
 ## Tell us
 
