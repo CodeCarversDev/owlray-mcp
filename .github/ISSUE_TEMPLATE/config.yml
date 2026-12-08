@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/CodeCarversDev/owlray-mcp/security/policy
+    about: Never report a security problem in an issue. Follow the security policy.
+  - name: FCRA notice
+    url: https://www.owlray.ai/fcra
+    about: OwlRay must not be used for employment, credit, insurance, housing or any other decision the FCRA regulates.

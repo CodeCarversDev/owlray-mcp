@@ -1,0 +1,21 @@
+name: Client request
+description: An MCP client you need that these docs do not list.
+labels: [client]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We list a client as tested only after we certify it ourselves. Leave out access tokens and anything about a real person.
+  - type: input
+    id: client
+    attributes:
+      label: Client name and version
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you tried and what happened
+      description: For example whether it connected, signed in, or ran the reviewer setup.
+    validations:
+      required: false
