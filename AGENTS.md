@@ -75,11 +75,13 @@ SDK and protocol versions it was tested with on the page that embeds it.
 
 ## Checks
 
-Run `pnpm check` before proposing a change. It uses Node 22 or later and no
-dependencies, and fails when:
+Run `pnpm install`, then `pnpm check` before proposing a change. It uses Node
+22 or later and Prettier, pinned in `package.json`, and fails when:
 
 - `docs/reference/tools.md` differs from what `tools.json` generates;
-- a relative link points to a missing file or heading.
+- a relative link points to a missing file or heading;
+- a file is not formatted. Run `pnpm format` to fix it; `tools.json` is left
+  as the server exported it.
 
 `docs/reference/tools.json` is the server's own tool export. Replace it only
 with the export of the server version these docs describe, never by hand, then

@@ -1,0 +1,4 @@
+node_modules/
+pnpm-lock.yaml
+# The server's own tool export, replaced only with a new export.
+docs/reference/tools.json
