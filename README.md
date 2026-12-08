@@ -34,6 +34,8 @@ sourced brief.
 - [Run failures and task packets](docs/contracts/run-failures-and-tasks.md)
 - [Tool reference](docs/reference/tools.md), generated from the
   [tool export](docs/reference/tools.json)
+- [Changelog](CHANGELOG.md) — what changed in each server instructions
+  version
 
 ## Responsible use
 

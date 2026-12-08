@@ -173,25 +173,13 @@ again ends the run as `Failed`.
 
 ## Contract transition
 
-Clients must accept `Failed` and nullable failure fields. Since initialization
-instructions version 6, descriptors carry `kind` instead of `role`, a slot label
-or `null` in `reviewerKey`, and `concurrency.moreAvailable` instead of
-`concurrency.siblingsRemaining`. A setup task published before that update may
-still list reviewers in `context.roster` and per-stage models in
-`profiles[].stages`; answer it with the keys it lists.
-
-Since version 7, `processing` carries a `reason` (`worker_processing` or
-`lease_cap`), and a ready task can be claimed while OwlRay validates earlier
-answers. Since version 8, a `review` task may cover a batch of claims answered
-in one submission. Since version 10, a failed run reports `retry`, and
-`owlray_retry_investigation` retries it, up to three times; failure reasons no
-longer say a run cannot be resumed or tell the user to start a new one.
-
-Since version 12, there is no lease limit. `processing` carries only
-`retryAfterMs`, without a `reason`; `concurrency` carries only
-`moreAvailable`, without `parallelizable` or `maxActiveLeases`; and
-`owlray_next_task` accepts an optional `kind`. Ignore those removed fields if
-an older response still has them.
+Clients must accept `Failed` and nullable failure fields. A setup task
+published before initialization instructions version 6 may still list
+reviewers in `context.roster` and per-stage models in `profiles[].stages`;
+answer it with the keys it lists. A response from before version 12 may still
+carry `processing.reason`, `concurrency.parallelizable` or
+`concurrency.maxActiveLeases`; ignore them. The
+[changelog](../../CHANGELOG.md) lists what changed in each version.
 
 Use current server initialization instructions and fetch packets under a current
 lease; do not reuse an older descriptor's private digest or parse old version
@@ -200,8 +188,8 @@ The server never leases a task whose stored packet it cannot deliver:
 `owlray_next_task` answers `processing`, and the run then ends as `Failed`
 with code `task_input_unsupported` and the internal-failure reason. A task
 leased before that check can still return the `task_input_unsupported` tool
-error with a safe message. Preserve progress and stop that task; submitting an improvised answer
-must not spend a correction. Follow server guidance before starting paid work.
+error with a safe message. Preserve progress and stop that task; submitting an
+improvised answer must not spend a correction. Follow server guidance before starting paid work.
 
 The [generated tool export](../reference/tools.json) comes directly from the
 server's shared input contracts, descriptions and required scopes.
