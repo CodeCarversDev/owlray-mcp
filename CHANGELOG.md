@@ -4,15 +4,12 @@ Changes to the OwlRay MCP server contract and to this documentation, newest
 first. The server reports its instructions version in
 `serverInfo.instructionsVersion`; an entry names that version when it changed.
 
-## Refunds before the subject is confirmed
+## 2026-12-08: documentation
 
 - The charge comes back only when an investigation is cancelled while you
   choose the subject. After you confirm it, the charge is kept; a failed run
   is recovered with up to three free retries, and anything else goes to
   support. See [credits and refunds](docs/pricing.md).
-
-## 2026-12-08: documentation
-
 - Codex CLI 0.174.0 is tested: a completed investigation and both downloads
   verified, on MCP protocol revision 2025-06-18. See
   [Codex CLI](docs/clients/codex.md).
