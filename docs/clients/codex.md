@@ -5,7 +5,8 @@
 > - **Investigation and downloads:** Codex CLI 0.174.0 completed an
 >   investigation on December 8, 2026, from start to a verified brief, and
 >   saved both files, each matching the export's size and SHA-256.
-> - **MCP protocol revision:** not yet recorded.
+> - **MCP protocol revision:** 2025-06-18, as OwlRay negotiated it with Codex
+>   CLI 0.174.0 on December 8, 2026.
 
 Read the [FCRA notice](https://www.owlray.ai/fcra) before you connect. OwlRay
 must not be used for employment, credit, insurance, housing or any other
