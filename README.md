@@ -9,10 +9,26 @@ sourced brief.
 > exactly what was tested and with which version. Other clients are untested
 > until we certify them.
 
+## Quick start
+
+Read the [FCRA notice](https://www.owlray.ai/fcra) first. Then open
+**Settings → Connections** in OwlRay and copy the command for your client. It
+has one of these shapes:
+
+```sh
+claude mcp add --transport http owlray <endpoint>
+codex mcp add owlray --url <endpoint>
+```
+
+Sign in when your client asks, in your browser, and approve the access. Then
+ask your agent to check the connection with `owlray_account`, which only reads
+your balance and charges nothing. Each client page has the full steps.
+
 ## Clients
 
 - [Claude Code](docs/clients/claude-code.md) — tested: adding the server,
-  signing in and approving its tools.
+  signing in, a completed investigation with reviews in sub-agents and both
+  downloads.
 - [Codex CLI](docs/clients/codex.md) — tested: adding the server, signing in,
   a completed investigation and both downloads.
 - [Other MCP clients](docs/clients/other-clients.md) — what a client needs to
