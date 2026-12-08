@@ -5,10 +5,9 @@ a priority.
 
 ## Reporting a vulnerability
 
-Report privately through GitHub:
-[report a vulnerability](https://github.com/CodeCarversDev/owlray-mcp/security/advisories/new)
-on this repository. Please do not open a public issue, pull request or
-discussion about a security problem.
+Report privately by email to [hello@owlray.ai](mailto:hello@owlray.ai), with
+"Security" at the start of the subject. Please do not open a public issue,
+pull request or discussion about a security problem.
 
 Include:
 
@@ -17,8 +16,9 @@ Include:
 - the MCP client and version you used, if relevant;
 - the time of your requests in UTC, so we can find them in our logs.
 
-Leave out access tokens, download links and any information about a person. If your report needs them, say so and we will arrange a safe way to
-share them.
+Leave out access tokens, download links and any information about a person.
+If your report needs them, say so and we will arrange a safe way to share
+them.
 
 We will acknowledge your report, keep you informed while we investigate, and
 tell you when it is fixed. We credit reporters who want to be credited.
@@ -27,8 +27,8 @@ tell you when it is fixed. We credit reporters who want to be credited.
 
 In scope:
 
-- the hosted OwlRay MCP endpoint at `https://app.owlray.ai/mcp` and its OAuth
-  protected-resource metadata;
+- the hosted OwlRay MCP endpoint, as **Settings → Connections** in OwlRay
+  shows it, and its OAuth protected-resource metadata;
 - the OAuth authorization, consent, refresh and revocation flow for MCP
   connections;
 - access across accounts: reading, answering or exporting anything that
