@@ -40,6 +40,8 @@ links. Redact before you post.
   description.
 - Write in English and follow the writing rules in [AGENTS.md](AGENTS.md); they
   apply to people as much as to agents.
+- Run `pnpm install`, then `pnpm format` and `pnpm check`, before you open
+  the pull request.
 - Use fictional, role-based example subjects, never a real person.
 - Examples read configuration from environment variables. Never commit
   credentials.

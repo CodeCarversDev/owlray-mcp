@@ -33,7 +33,9 @@ function withoutCode(text) {
 
 function anchors(file) {
   return new Set(
-    [...withoutCode(readFileSync(file, 'utf8')).matchAll(/^#+ (.+)$/gm)].map((match) => slug(match[1]))
+    [...withoutCode(readFileSync(file, 'utf8')).matchAll(/^#+ (.+)$/gm)].map((match) =>
+      slug(match[1])
+    )
   );
 }
 
