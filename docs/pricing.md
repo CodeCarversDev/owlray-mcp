@@ -39,8 +39,9 @@ your browser, or ask your agent to. A refund returns exactly what the start
 took, so an investigation started on your last credit returns that credit.
 
 Once you confirm the subject, the charge is kept, whether the investigation
-completes, is cancelled or fails. Confirm the subject only when you are sure
-you want the investigation.
+completes, is cancelled or fails. For anything else about a charge, write to
+[support@owlray.ai](mailto:support@owlray.ai) with the investigation's id.
+Confirm the subject only when you are sure you want the investigation.
 
 `owlray_get_investigation` reports what became of the charge in
 `charge.refund`:
