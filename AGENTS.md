@@ -35,7 +35,9 @@ clarifications that change no promise do not need that.
   never as supported. Do not imply universal compatibility.
 - Every client connects to the one endpoint the app's settings shows, copied
   from there. Examples use the `<endpoint>` placeholder, never a retyped host.
-  Pages in this repository are not an MCP endpoint.
+  Pages in this repository are not an MCP endpoint. The one exception is
+  `server.json`, the MCP Registry entry: its `remotes` URL must be the endpoint
+  the app serves, and its `version` the one the server reports.
 - No credentials in examples: no access tokens, refresh tokens, client secrets
   or API keys, not even fake-looking ones. TypeScript examples read their
   configuration from environment variables and leave token storage to the

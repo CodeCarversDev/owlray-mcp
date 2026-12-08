@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.owlray/owlray",
+  "title": "OwlRay",
+  "description": "Let your own AI agent produce a sourced OwlRay brief from public records.",
+  "repository": {
+    "url": "https://github.com/CodeCarversDev/owlray-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/CodeCarversDev/owlray-mcp",
+  "version": "1",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.owlray.ai/mcp"
+    }
+  ]
+}
