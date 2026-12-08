@@ -13,6 +13,8 @@ first. The server reports its instructions version in
 - Codex CLI 0.174.0 is tested: a completed investigation and both downloads
   verified, on MCP protocol revision 2025-06-18. See
   [Codex CLI](docs/clients/codex.md).
+- Claude Code 2.1.339 completed an investigation with its reviews in
+  sub-agents. See [Claude Code](docs/clients/claude-code.md).
 - Security reports go by email; see [SECURITY.md](SECURITY.md).
 
 ## 2026-12-07: two-credit MCP runs

@@ -7,11 +7,10 @@
 > - **Downloads:** Claude Code 2.1.296, on MCP protocol revision 2025-11-25,
 >   exported that brief on October 12, 2026, and saved both files, each
 >   matching the export's size and SHA-256.
->
-> Not yet tested: in that investigation the reviews ran in Claude Code's own
-> context. Reviews in fresh sub-agents, as
-> [independent reviewers](../guides/reviewers.md) describes, have not been
-> tested with Claude Code yet.
+> - **Reviews in sub-agents:** Claude Code 2.1.339 completed an investigation
+>   on December 8, 2026, with its reviews in sub-agents, as
+>   [independent reviewers](../guides/reviewers.md) describes, and saved both
+>   files, each matching the export's size and SHA-256.
 
 Read the [FCRA notice](https://www.owlray.ai/fcra) before you connect. OwlRay
 must not be used for employment, credit, insurance, housing or any other
@@ -90,7 +89,7 @@ Approving the tools does not approve anything outside them:
   you.
 - **The reviewers.** OwlRay asks Claude Code to run its independent reviewers
   as sub-agents, on Haiku and Sonnet, and your agent may do so only if you
-  authorize it. That setup is not tested yet. See
+  authorize it. See
   [independent reviewers](../guides/reviewers.md), which also has an optional
   reviewer definition for Claude Code.
 - **Downloads.** Saving the brief's PDF and Markdown needs network access to
