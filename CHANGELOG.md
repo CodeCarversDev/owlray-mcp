@@ -4,6 +4,12 @@ Changes to the OwlRay MCP server contract and to this documentation, newest
 first. The server reports its instructions version in
 `serverInfo.instructionsVersion`; an entry names that version when it changed.
 
+## 2026-12-10: documentation
+
+- Claude and ChatGPT are tested as custom connectors: each completed an
+  investigation and both files were downloaded. See
+  [Claude](docs/clients/claude.md) and [ChatGPT](docs/clients/chatgpt.md).
+
 ## 2026-12-08: documentation
 
 - The charge comes back only when an investigation is cancelled while you

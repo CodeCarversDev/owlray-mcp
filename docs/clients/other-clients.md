@@ -1,8 +1,9 @@
 # Other MCP clients
 
-> **Status: not supported.** Only Claude Code and Codex have a review profile
-> OwlRay accepts; their pages say what has been tested. Another client may
-> connect, but connecting does not mean it can complete an investigation.
+> **Status: not supported.** Only Claude Code, Codex CLI, Claude and ChatGPT
+> have completed an investigation; their pages say what has been tested.
+> Another client may connect, but connecting does not mean it can complete an
+> investigation.
 
 Read the [FCRA notice](https://www.owlray.ai/fcra) before you connect. OwlRay
 must not be used for employment, credit, insurance, housing or any other

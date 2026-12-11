@@ -10,9 +10,9 @@ OwlRay cannot use the setup.
 > records what a client reports about its sub-agents as unverified.
 
 Only a client whose review profile OwlRay accepts can finish an investigation.
-Today OwlRay accepts profiles for Claude Code and Codex; each client's page
-says what has been tested. The setup task lists the accepted profiles in
-`context.profiles`.
+The setup task lists the accepted profiles in `context.profiles`. Claude Code,
+Codex CLI, Claude and ChatGPT have each completed an investigation; each
+client's page says what has been tested.
 
 ## What OwlRay asks for
 
