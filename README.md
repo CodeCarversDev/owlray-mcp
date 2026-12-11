@@ -5,20 +5,24 @@ server lets your agent do the reasoning for an investigation, while OwlRay does
 the public-record search, keeps the verification bookkeeping and publishes a
 sourced brief.
 
-> **Status:** Claude Code and Codex CLI are tested; each client page states
-> exactly what was tested and with which version. Other clients are untested
-> until we certify them.
+> **Status:** Claude Code, Codex CLI, Claude and ChatGPT are tested; each
+> client page states exactly what was tested and with which version. Other
+> clients are untested until we certify them.
 
 ## Quick start
 
 Read the [FCRA notice](https://www.owlray.ai/fcra) first. Then open
-**Settings → Connections** in OwlRay and copy the command for your client. It
-has one of these shapes:
+**Settings → Connections** in OwlRay.
 
-```sh
-claude mcp add --transport http owlray <endpoint>
-codex mcp add owlray --url <endpoint>
-```
+- **Claude or ChatGPT:** choose **Chat app**, copy the server URL and add it as
+  a custom connector named OwlRay. The client pages give the menu path.
+- **Claude Code or Codex:** choose **Coding agent** and copy the command for
+  your client. It has one of these shapes:
+
+  ```sh
+  claude mcp add --transport http owlray <endpoint>
+  codex mcp add owlray --url <endpoint>
+  ```
 
 Sign in when your client asks, in your browser, and approve the access. Then
 ask your agent to check the connection with `owlray_account`, which only reads
@@ -31,6 +35,10 @@ your balance and charges nothing. Each client page has the full steps.
   downloads.
 - [Codex CLI](docs/clients/codex.md) — tested: adding the server, signing in,
   a completed investigation and both downloads.
+- [Claude](docs/clients/claude.md) — tested: adding the custom connector,
+  signing in, a completed investigation and both downloads.
+- [ChatGPT](docs/clients/chatgpt.md) — tested: adding the custom MCP server,
+  signing in, a completed investigation and both downloads.
 - [Other MCP clients](docs/clients/other-clients.md) — what a client needs to
   connect, and why connecting is not enough to finish an investigation.
 
